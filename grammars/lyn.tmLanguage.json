@@ -1,0 +1,52 @@
+{
+  "scopeName": "source.lyn",
+  "fileTypes": ["lyn"],
+  "patterns": [
+    { "include": "#comment" },
+    { "include": "#text" },
+    { "include": "#module" },
+    { "include": "#function" },
+    { "include": "#match" },
+    { "include": "#map" },
+    { "include": "#effect" },
+    { "include": "#list" }
+  ],
+  "repository": {
+    "comment": {
+      "name": "comment.line.double-slash.lyn",
+      "match": "//.*$"
+    },
+    "text": {
+      "name": "string.quoted.double.lyn",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [{ "match": "\\\\.", "name": "constant.character.escape.lyn" }]
+    },
+    "module": {
+      "name": "keyword.other.module.lyn",
+      "match": "\\bm/[A-Za-z_][A-Za-z0-9_]*"
+    },
+    "function": {
+      "name": "entity.name.function.lyn",
+      "match": "\\bf/[A-Za-z_][A-Za-z0-9_]*"
+    },
+    "match": {
+      "name": "keyword.control.match.lyn",
+      "match": "#[A-Za-z_][A-Za-z0-9_.]*|\\?"
+    },
+    "map": {
+      "name": "support.function.map.lyn",
+      "match": "\\bmap_(new|set|or)\\b"
+    },
+    "effect": {
+      "name": "storage.modifier.effect.lyn",
+      "match": "/(io|fs|net|ffi)\\b"
+    },
+    "list": {
+      "name": "meta.list.lyn",
+      "begin": "\\[",
+      "end": "\\]",
+      "patterns": [{ "include": "#text" }, { "include": "#list" }]
+    }
+  }
+}

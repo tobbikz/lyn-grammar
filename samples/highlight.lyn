@@ -1,0 +1,12 @@
+// a comment
+m/shapes
+e/Shape{Dot Pt(I)}
+
+f/say(s:Shape)>S/io{
+  xs:=[1,2]
+  seen:=map_new()
+  #s{
+    Dot>{^"a dot"}
+    Pt(n)>{^str_int(n)}
+  }
+}
