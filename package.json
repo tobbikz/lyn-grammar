@@ -1,0 +1,86 @@
+{
+  "name": "lyn",
+  "displayName": "Lyn",
+  "description": "Lyn language support: syntax highlighting for both forms, shell file icon, snippets, and formatting with lyn --fmt.",
+  "publisher": "tobbikz",
+  "version": "0.1.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tobbikz/lyn-grammar.git"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Formatters"
+  ],
+  "keywords": [
+    "lyn",
+    "language",
+    "grammar",
+    "formatter"
+  ],
+  "icon": "icons/icon.png",
+  "main": "./extension.js",
+  "scripts": {
+    "test": "node --test test/formatter.test.js test/extension.test.js"
+  },
+  "activationEvents": [
+    "onLanguage:lyn"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "lyn",
+        "aliases": [
+          "Lyn",
+          "lyn"
+        ],
+        "extensions": [
+          ".lyn"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icons/lyn-light.png",
+          "dark": "./icons/lyn-dark.png"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "lyn",
+        "scopeName": "source.lyn",
+        "path": "./grammars/lyn.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "lyn",
+        "path": "./snippets/lyn.json"
+      }
+    ],
+    "configuration": {
+      "title": "Lyn",
+      "properties": {
+        "lyn.executable": {
+          "type": "string",
+          "default": "lyn",
+          "description": "Path to the lyn executable used by Document Formatting. Set it to the lyn binary of a source checkout when the one in PATH is older or does not read the easy form."
+        },
+        "lyn.format.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Format .lyn documents with `lyn --fmt`."
+        }
+      }
+    },
+    "configurationDefaults": {
+      "[lyn]": {
+        "editor.defaultFormatter": "tobbikz.lyn",
+        "editor.formatOnSave": true
+      }
+    }
+  }
+}

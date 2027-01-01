@@ -1,0 +1,70 @@
+{
+  "Function": {
+    "prefix": "fn",
+    "body": [
+      "fn ${1:name}(${2:args}) {",
+      "    ${0}",
+      "}"
+    ],
+    "description": "A function in the easy form"
+  },
+  "Main function": {
+    "prefix": "main",
+    "body": [
+      "fn main() uses io {",
+      "    ${0}",
+      "}"
+    ],
+    "description": "The main function with the io effect"
+  },
+  "Struct": {
+    "prefix": "struct",
+    "body": [
+      "struct ${1:Name} {",
+      "    ${2:field},",
+      "}"
+    ],
+    "description": "A struct in the easy form"
+  },
+  "Enum": {
+    "prefix": "enum",
+    "body": [
+      "enum ${1:Name} {",
+      "    ${2:Case},",
+      "}"
+    ],
+    "description": "An enum in the easy form"
+  },
+  "If": {
+    "prefix": "if",
+    "body": [
+      "if ${1:condition} {",
+      "    ${0}",
+      "}"
+    ],
+    "description": "An if block"
+  },
+  "For": {
+    "prefix": "for",
+    "body": [
+      "for ${1:item} in ${2:items} {",
+      "    ${0}",
+      "}"
+    ],
+    "description": "A for loop"
+  },
+  "Switch": {
+    "prefix": "switch",
+    "body": [
+      "switch ${1:value} {",
+      "    case ${2:Pattern} {",
+      "        ${3}",
+      "    }",
+      "    default {",
+      "        ${0}",
+      "    }",
+      "}"
+    ],
+    "description": "A switch over an enum or result"
+  }
+}
