@@ -14,7 +14,7 @@ The repository root is the extension `tobbikz.lyn`. It contributes:
 
 - language id `lyn` for `.lyn` files, with comments, brackets, auto-closing pairs, indentation and folding markers (`language-configuration.json`)
 - the TextMate grammar in `grammars/lyn.tmLanguage.json`
-- the Lyn shell as the language's default file icon on light and dark themes (`icons/lyn-light.png` on paper `#F6F1E7`, `icons/lyn-dark.png` on dark `#161816`), taken from the shell mark and palette in the Lyn repository (`docs/art/shell.svg`); the extension icon is the Lyn profile turtle (`icons/icon.png`)
+- the Lyn turtle as the language's default file icon on light and dark themes, drawn on a 16×16 pixel grid (scaled ×2 to 32×32 PNGs) on a transparent background from `docs/art/turtle.svg` with the Lyn palette: `icons/lyn-light.png` uses outline `#2F6B4F`, scutes and feet `#7FA86A`, head and legs `#B0C68A`, eyes `#161816`; `icons/lyn-dark.png` uses outline `#7FA86A`, scutes and head `#B0C68A`, feet `#E8DCBA`, eyes `#161816`; the extension icon is the Lyn profile turtle (`icons/icon.png`)
 - snippets for the easy form (`fn`, `main`, `struct`, `enum`, `if`, `for`, `switch`)
 - Document Formatting with `lyn --fmt` (`formatter.js`, `extension.js`); `[lyn]` defaults `editor.defaultFormatter` to `tobbikz.lyn` and `editor.formatOnSave` to `true`
 
