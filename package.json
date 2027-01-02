@@ -1,7 +1,7 @@
 {
   "name": "lyn",
   "displayName": "Lyn",
-  "description": "Lyn language support: syntax highlighting for both forms, shell file icon, snippets, and formatting with lyn --fmt.",
+  "description": "Lyn language support: syntax highlighting for both forms, shell file icon, snippets, formatting with lyn --fmt, diagnostics and go-to-definition from lyn lsp.",
   "publisher": "tobbikz",
   "version": "0.1.0",
   "license": "MIT",
@@ -14,7 +14,8 @@
   },
   "categories": [
     "Programming Languages",
-    "Formatters"
+    "Formatters",
+    "Linters"
   ],
   "keywords": [
     "lyn",
@@ -25,7 +26,7 @@
   "icon": "icons/icon.png",
   "main": "./extension.js",
   "scripts": {
-    "test": "node --test test/formatter.test.js test/extension.test.js"
+    "test": "node --test test/formatter.test.js test/extension.test.js test/lsp.test.js"
   },
   "activationEvents": [
     "onLanguage:lyn"
@@ -67,12 +68,20 @@
         "lyn.executable": {
           "type": "string",
           "default": "lyn",
-          "description": "Path to the lyn executable used by Document Formatting. Set it to the lyn binary of a source checkout when the one in PATH is older or does not read the easy form."
+          "scope": "resource",
+          "description": "Path to the lyn executable used by Document Formatting and by the language server (`lyn lsp`). Set it to the lyn binary of a source checkout when the one in PATH is older or does not read the easy form."
         },
         "lyn.format.enable": {
           "type": "boolean",
           "default": true,
+          "scope": "resource",
           "description": "Format .lyn documents with `lyn --fmt`."
+        },
+        "lyn.lsp.enable": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "description": "Publish `lyn --check` errors on their line and provide Go to Definition through `lyn lsp`."
         }
       }
     },
