@@ -1,0 +1,9 @@
+.git/**
+.gitignore
+.vscodeignore
+check.lua
+samples/**
+syntax/**
+ftdetect/**
+test/**
+*.vsix

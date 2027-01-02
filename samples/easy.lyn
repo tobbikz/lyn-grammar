@@ -1,0 +1,22 @@
+// a comment
+module shapes
+import sys
+
+struct Point { int x, int y }
+enum Shape { Dot, Circle(int) }
+
+public fn area(s) uses io {
+    if true { return 0 }
+    for i in 0..3 { print(i) }
+    switch s {
+        case Dot { return 0 }
+        default { return 1 }
+    }
+}
+fn main() {
+    total = 0
+    while total < 10 { total += 1 }
+    p = Point(1, 2)
+    print("point {p.x}")
+    print(p.x, len([1, 2]))
+}

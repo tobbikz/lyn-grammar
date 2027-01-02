@@ -1,52 +1,210 @@
 {
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Lyn",
   "scopeName": "source.lyn",
   "fileTypes": ["lyn"],
   "patterns": [
-    { "include": "#comment" },
+    { "include": "#comments" },
     { "include": "#text" },
-    { "include": "#module" },
-    { "include": "#function" },
-    { "include": "#match" },
-    { "include": "#map" },
-    { "include": "#effect" },
-    { "include": "#list" }
+    { "include": "#compact" },
+    { "include": "#easy-declarations" },
+    { "include": "#uses" },
+    { "include": "#keywords" },
+    { "include": "#constants" },
+    { "include": "#types" },
+    { "include": "#builtins" },
+    { "include": "#numbers" },
+    { "include": "#operators" },
+    { "include": "#punctuation" }
   ],
   "repository": {
-    "comment": {
-      "name": "comment.line.double-slash.lyn",
-      "match": "//.*$"
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.documentation.lyn",
+          "match": "///.*$"
+        },
+        {
+          "name": "comment.line.double-slash.lyn",
+          "match": "//.*$"
+        }
+      ]
     },
     "text": {
       "name": "string.quoted.double.lyn",
       "begin": "\"",
       "end": "\"",
-      "patterns": [{ "match": "\\\\.", "name": "constant.character.escape.lyn" }]
+      "patterns": [
+        {
+          "name": "constant.character.escape.lyn",
+          "match": "\\\\."
+        },
+        {
+          "name": "meta.interpolation.lyn",
+          "begin": "\\{",
+          "end": "\\}",
+          "patterns": [
+            { "include": "#numbers" },
+            { "include": "#keywords" },
+            { "include": "#constants" },
+            { "include": "#types" },
+            { "include": "#builtins" },
+            {
+              "name": "variable.other.interpolation.lyn",
+              "match": "[A-Za-z_][A-Za-z0-9_]*"
+            }
+          ]
+        }
+      ]
     },
-    "module": {
-      "name": "keyword.other.module.lyn",
-      "match": "\\bm/[A-Za-z_][A-Za-z0-9_]*"
+    "compact": {
+      "patterns": [
+        {
+          "name": "keyword.other.module.lyn",
+          "match": "\\bm/[A-Za-z_][A-Za-z0-9_]*"
+        },
+        {
+          "name": "keyword.other.import.lyn",
+          "match": "\\bi/[A-Za-z_][A-Za-z0-9_]*"
+        },
+        {
+          "name": "entity.name.type.lyn",
+          "match": "\\b[re]/[A-Za-z_][A-Za-z0-9_]*"
+        },
+        {
+          "name": "entity.name.function.lyn",
+          "match": "\\bf/[A-Za-z_][A-Za-z0-9_]*"
+        },
+        {
+          "name": "keyword.control.match.lyn",
+          "match": "#[A-Za-z_][A-Za-z0-9_.]*|\\?"
+        },
+        {
+          "name": "keyword.control.return.lyn",
+          "match": "\\^"
+        },
+        {
+          "name": "keyword.other.contract.lyn",
+          "match": "@(?:pre|post|fuel)\\b"
+        },
+        {
+          "name": "storage.modifier.effect.lyn",
+          "match": "/(io|fs|net|ffi)\\b"
+        }
+      ]
     },
-    "function": {
-      "name": "entity.name.function.lyn",
-      "match": "\\bf/[A-Za-z_][A-Za-z0-9_]*"
+    "easy-declarations": {
+      "patterns": [
+        {
+          "name": "meta.module.lyn",
+          "match": "\\b(module|import)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": { "name": "keyword.other.module.lyn" },
+            "2": { "name": "entity.name.namespace.lyn" }
+          }
+        },
+        {
+          "name": "meta.type.lyn",
+          "match": "\\b(struct|enum)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": { "name": "storage.type.lyn" },
+            "2": { "name": "entity.name.type.lyn" }
+          }
+        },
+        {
+          "name": "meta.function.definition.lyn",
+          "match": "\\b(fn)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": { "name": "storage.type.function.lyn" },
+            "2": { "name": "entity.name.function.lyn" }
+          }
+        },
+        {
+          "name": "meta.function.definition.lyn",
+          "match": "\\b(int|float|string|bool|void|list|map|func|json|tensor|Option|Result|Verified|Inferred|Tainted|[A-Z][A-Za-z0-9_]*)\\s+([a-z_][A-Za-z0-9_]*)\\s*(?=\\()",
+          "captures": {
+            "1": { "name": "storage.type.lyn" },
+            "2": { "name": "entity.name.function.lyn" }
+          }
+        }
+      ]
     },
-    "match": {
-      "name": "keyword.control.match.lyn",
-      "match": "#[A-Za-z_][A-Za-z0-9_.]*|\\?"
+    "uses": {
+      "begin": "(\\buses\\b)",
+      "beginCaptures": {
+        "1": { "name": "keyword.other.uses.lyn" }
+      },
+      "end": "(?=\\{|$)",
+      "patterns": [
+        {
+          "name": "storage.modifier.effect.lyn",
+          "match": "\\b(io|fs|net|ffi)\\b"
+        }
+      ]
     },
-    "map": {
-      "name": "support.function.map.lyn",
-      "match": "\\bmap_(new|set|or)\\b"
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.lyn",
+          "match": "\\b(if|else|while|for|in|switch|case|default|return|break|continue|try)\\b"
+        },
+        {
+          "name": "keyword.other.lyn",
+          "match": "\\b(fn|struct|enum|import|module|public|let|uses|pure|requires|ensures|fuel)\\b"
+        },
+        {
+          "name": "keyword.operator.word.lyn",
+          "match": "\\b(and|or|not)\\b"
+        }
+      ]
     },
-    "effect": {
-      "name": "storage.modifier.effect.lyn",
-      "match": "/(io|fs|net|ffi)\\b"
+    "constants": {
+      "name": "constant.language.lyn",
+      "match": "\\b(true|false|none)\\b"
     },
-    "list": {
-      "name": "meta.list.lyn",
-      "begin": "\\[",
-      "end": "\\]",
-      "patterns": [{ "include": "#text" }, { "include": "#list" }]
+    "types": {
+      "patterns": [
+        {
+          "name": "storage.type.primitive.lyn",
+          "match": "\\b(int|float|string|bool|void)\\b"
+        },
+        {
+          "name": "support.type.lyn",
+          "match": "\\b(list|map|func|json|tensor|Option|Result|Verified|Inferred|Tainted)\\b"
+        },
+        {
+          "name": "entity.name.type.lyn",
+          "match": "\\b[A-Z][A-Za-z0-9_]*\\b"
+        }
+      ]
+    },
+    "builtins": {
+      "patterns": [
+        {
+          "name": "support.function.builtin.lyn",
+          "match": "\\b(?:map|str|list|io)_[a-z_][A-Za-z0-9_]*\\b"
+        },
+        {
+          "name": "support.function.builtin.lyn",
+          "match": "\\bsys\\.[a-z_][A-Za-z0-9_]*\\b"
+        },
+        {
+          "name": "support.function.builtin.lyn",
+          "match": "\\b(?:print|len|contains|upper|lower|split|trim|join|replace|or_else|get|get_or|push)\\b"
+        }
+      ]
+    },
+    "numbers": {
+      "name": "constant.numeric.lyn",
+      "match": "\\b[0-9]+(?:\\.[0-9]+)?\\b"
+    },
+    "operators": {
+      "name": "keyword.operator.lyn",
+      "match": ":=|=>|->|\\.\\.|==|!=|<=|>=|&&|\\|\\||\\+=|-=|\\*=|/=|%=|\\+\\+|--|[+\\-*/%<>=!~@|:]"
+    },
+    "punctuation": {
+      "name": "punctuation.lyn",
+      "match": "[{}()\\[\\],;.]"
     }
   }
 }
